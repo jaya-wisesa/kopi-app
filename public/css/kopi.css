@@ -1,0 +1,257 @@
+:root {
+  --kopi-dark: #2b1b17;
+  --kopi: #4b2e2a;
+  --kopi-medium: #6f4e37;
+  --kopi-light: #c69c6d;
+  --krem: #f5ebe0;
+  --krem-2: #fbf6f0;
+}
+
+body {
+  background: var(--krem-2);
+  font-family: "Poppins", sans-serif;
+  color: #3b2a25;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1030;
+  background: linear-gradient(180deg, var(--kopi-dark), var(--kopi));
+  color: var(--krem);
+  transition: transform 0.3s;
+}
+.sidebar .brand {
+  padding: 1.25rem 1.5rem;
+  font-weight: 700;
+  font-size: 1.2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.sidebar .brand i {
+  color: var(--kopi-light);
+}
+.sidebar .nav-link {
+  color: rgba(245, 235, 224, 0.8);
+  padding: 0.65rem 1.5rem;
+  border-left: 3px solid transparent;
+}
+.sidebar .nav-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+.sidebar .nav-link.active {
+  color: #fff;
+  background: rgba(198, 156, 109, 0.18);
+  border-left-color: var(--kopi-light);
+}
+.sidebar .nav-link i {
+  width: 24px;
+  display: inline-block;
+}
+.sidebar .menu-title {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--kopi-light);
+  padding: 1rem 1.5rem 0.3rem;
+}
+
+.main {
+  margin-left: 250px;
+  min-height: 100vh;
+}
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  padding: 0.75rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+.content {
+  padding: 1.5rem;
+}
+
+@media (max-width: 991px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.show {
+    transform: translateX(0);
+  }
+  .main {
+    margin-left: 0;
+  }
+}
+
+/* ===== Komponen ===== */
+.card {
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(75, 46, 42, 0.08);
+}
+.card-header {
+  background: #fff;
+  border-bottom: 1px solid #f1e8df;
+  font-weight: 600;
+  border-radius: 14px 14px 0 0 !important;
+}
+.btn-kopi {
+  background: var(--kopi-medium);
+  color: #fff;
+  border: 0;
+}
+.btn-kopi:hover {
+  background: var(--kopi);
+  color: #fff;
+}
+.btn-outline-kopi {
+  border: 1px solid var(--kopi-medium);
+  color: var(--kopi-medium);
+}
+.btn-outline-kopi:hover {
+  background: var(--kopi-medium);
+  color: #fff;
+}
+.text-kopi {
+  color: var(--kopi-medium) !important;
+}
+.bg-kopi {
+  background: var(--kopi-medium) !important;
+}
+.table thead th {
+  background: var(--krem);
+  color: var(--kopi);
+  font-weight: 600;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.page-title {
+  font-weight: 700;
+  color: var(--kopi);
+}
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+}
+.stat-card .icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  color: #fff;
+}
+.stat-card .value {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--kopi-light);
+  box-shadow: 0 0 0 0.2rem rgba(198, 156, 109, 0.25);
+}
+
+/* ===== Animasi masuk halaman ===== */
+.fade-up {
+  animation: fadeUp 0.5s ease both;
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== Halaman transaksi ===== */
+.grand-total-box {
+  background: linear-gradient(135deg, var(--kopi), var(--kopi-medium));
+  color: #fff;
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+.grand-total-box .value {
+  font-size: 2rem;
+  font-weight: 700;
+}
+.saved-banner {
+  animation: pop 0.6s ease;
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ===== Overlay selamat datang (setelah login) ===== */
+.welcome-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2000;
+}
+
+/* ===== Popup SweetAlert2 bertema kopi ===== */
+.kopi-popup {
+  border-radius: 20px !important;
+  font-family: "Poppins", sans-serif;
+  padding-bottom: 1.5rem !important;
+}
+.kopi-popup .swal2-title {
+  color: var(--kopi);
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+.kopi-popup .swal2-html-container {
+  color: #6b5a52;
+}
+.kopi-popup .swal2-icon {
+  border-color: var(--kopi-light) !important;
+  color: var(--kopi-medium) !important;
+  font-size: 0.9rem;
+}
+.kopi-popup .swal2-icon i {
+  font-size: 2.2rem;
+}
+.kopi-popup .swal2-icon.swal2-warning {
+  border-color: #e0a96d !important;
+  color: #c27c2c !important;
+}
+.kopi-popup .swal2-actions .btn {
+  border-radius: 12px;
+  font-weight: 600;
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+}
+.animate-pop-in {
+  animation: popIn 0.35s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+@keyframes popIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
